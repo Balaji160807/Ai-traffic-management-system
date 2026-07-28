@@ -1,0 +1,76 @@
+/* index.css */
+:root {
+  --bg-primary: #020b18;
+  --bg-secondary: #041428;
+  --bg-card: #061d38;
+  --bg-card-hover: #082240;
+  --border: #0d3a6e;
+  --border-bright: #1565c0;
+  --accent-cyan: #00e5ff;
+  --accent-blue: #2979ff;
+  --accent-green: #00e676;
+  --accent-orange: #ff9100;
+  --accent-red: #ff1744;
+  --accent-yellow: #ffea00;
+  --text-primary: #e3f2fd;
+  --text-secondary: #90a4ae;
+  --text-muted: #546e7a;
+  --signal-green: #00e676;
+  --signal-yellow: #ffea00;
+  --signal-red: #ff1744;
+  --font-display: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-body: 'Exo 2', sans-serif;
+  --glow-cyan: 0 0 20px rgba(0, 229, 255, 0.3);
+  --glow-green: 0 0 20px rgba(0, 230, 118, 0.3);
+  --glow-red: 0 0 20px rgba(255, 23, 68, 0.4);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-cyan); }
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes slide-in-right {
+  from { transform: translateX(30px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fade-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.pulse { animation: pulse-glow 2s ease-in-out infinite; }
+.blink { animation: blink 1s step-end infinite; }
+.slide-in { animation: slide-in-right 0.3s ease-out; }
+.fade-up { animation: fade-up 0.4s ease-out; }
